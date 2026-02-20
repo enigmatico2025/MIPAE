@@ -1,0 +1,1242 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MIPAE 2025 — Manual Digital de Prevención del Bullying</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,300;0,700;0,900;1,300&family=DM+Sans:wght@300;400;500;600&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --verde: #2D6A4F;
+    --verde-claro: #52B788;
+    --verde-mint: #B7E4C7;
+    --naranja: #F4845F;
+    --amarillo: #F9C74F;
+    --rojo: #E63946;
+    --azul: #1D3557;
+    --crema: #FAF7F0;
+    --gris: #6B7280;
+    --blanco: #FFFFFF;
+    --sombra: 0 8px 32px rgba(45,106,79,0.12);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--crema);
+    color: var(--azul);
+    overflow-x: hidden;
+  }
+
+  /* ─── SIDEBAR NAV ─── */
+  .sidebar {
+    position: fixed;
+    left: 0; top: 0;
+    width: 260px; height: 100vh;
+    background: var(--azul);
+    display: flex; flex-direction: column;
+    z-index: 100;
+    transition: transform .4s cubic-bezier(.77,0,.18,1);
+  }
+  .sidebar-logo {
+    padding: 32px 28px 24px;
+    border-bottom: 1px solid rgba(255,255,255,.1);
+  }
+  .sidebar-logo .badge {
+    display: inline-block;
+    background: var(--verde-claro);
+    color: var(--azul);
+    font-family: 'Space Mono', monospace;
+    font-size: 10px; font-weight: 700;
+    letter-spacing: 2px;
+    padding: 4px 10px; border-radius: 20px;
+    margin-bottom: 10px;
+  }
+  .sidebar-logo h2 {
+    font-family: 'Fraunces', serif;
+    font-size: 28px; font-weight: 900;
+    color: var(--blanco);
+    line-height: 1.1;
+  }
+  .sidebar-logo p {
+    font-size: 11px; color: rgba(255,255,255,.5);
+    margin-top: 6px; line-height: 1.4;
+  }
+  .nav-menu { flex: 1; padding: 20px 0; overflow-y: auto; }
+  .nav-section-label {
+    font-family: 'Space Mono', monospace;
+    font-size: 9px; letter-spacing: 2px;
+    color: rgba(255,255,255,.3);
+    padding: 12px 28px 6px;
+    text-transform: uppercase;
+  }
+  .nav-item {
+    display: flex; align-items: center; gap: 12px;
+    padding: 11px 28px;
+    cursor: pointer;
+    transition: all .2s;
+    border-left: 3px solid transparent;
+    color: rgba(255,255,255,.65);
+    font-size: 13.5px; font-weight: 500;
+  }
+  .nav-item:hover, .nav-item.active {
+    background: rgba(255,255,255,.06);
+    border-left-color: var(--verde-claro);
+    color: var(--blanco);
+  }
+  .nav-item .icon { font-size: 18px; width: 22px; text-align: center; }
+  .sidebar-footer {
+    padding: 20px 28px;
+    border-top: 1px solid rgba(255,255,255,.1);
+    font-size: 11px; color: rgba(255,255,255,.3);
+  }
+
+  /* ─── MAIN CONTENT ─── */
+  .main {
+    margin-left: 260px;
+    min-height: 100vh;
+  }
+
+  /* ─── TOP BAR ─── */
+  .topbar {
+    background: var(--blanco);
+    border-bottom: 1px solid rgba(0,0,0,.06);
+    padding: 14px 40px;
+    display: flex; align-items: center; justify-content: space-between;
+    position: sticky; top: 0; z-index: 50;
+  }
+  .topbar-breadcrumb {
+    font-family: 'Space Mono', monospace;
+    font-size: 11px; color: var(--gris);
+    letter-spacing: .5px;
+  }
+  .topbar-actions { display: flex; gap: 10px; }
+  .btn {
+    display: inline-flex; align-items: center; gap: 6px;
+    padding: 8px 18px; border-radius: 8px;
+    font-size: 13px; font-weight: 600;
+    cursor: pointer; border: none; transition: all .2s;
+    text-decoration: none;
+  }
+  .btn-primary { background: var(--verde); color: var(--blanco); }
+  .btn-primary:hover { background: #235c42; transform: translateY(-1px); box-shadow: 0 4px 14px rgba(45,106,79,.3); }
+  .btn-outline { background: transparent; color: var(--verde); border: 2px solid var(--verde); }
+  .btn-outline:hover { background: var(--verde); color: var(--blanco); }
+
+  /* ─── PAGE SECTIONS ─── */
+  .page { display: none; padding: 48px 40px; animation: fadeIn .4s ease; }
+  .page.active { display: block; }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
+
+  /* ─── HERO HOME ─── */
+  .hero {
+    background: linear-gradient(135deg, var(--azul) 0%, #2D6A4F 60%, #52B788 100%);
+    border-radius: 24px;
+    padding: 60px 56px;
+    color: var(--blanco);
+    position: relative;
+    overflow: hidden;
+    margin-bottom: 40px;
+  }
+  .hero::before {
+    content: '';
+    position: absolute; right: -60px; top: -60px;
+    width: 320px; height: 320px;
+    border-radius: 50%;
+    background: rgba(255,255,255,.06);
+  }
+  .hero::after {
+    content: '';
+    position: absolute; right: 80px; bottom: -40px;
+    width: 180px; height: 180px;
+    border-radius: 50%;
+    background: rgba(255,255,255,.04);
+  }
+  .hero-tag {
+    display: inline-block;
+    background: rgba(255,255,255,.15);
+    backdrop-filter: blur(8px);
+    border: 1px solid rgba(255,255,255,.2);
+    border-radius: 20px;
+    padding: 6px 16px;
+    font-family: 'Space Mono', monospace;
+    font-size: 11px; letter-spacing: 2px;
+    margin-bottom: 20px;
+  }
+  .hero h1 {
+    font-family: 'Fraunces', serif;
+    font-size: 52px; font-weight: 900;
+    line-height: 1.05;
+    margin-bottom: 16px;
+  }
+  .hero h1 em { font-style: italic; color: var(--verde-mint); }
+  .hero p {
+    font-size: 16px; line-height: 1.7;
+    opacity: .85; max-width: 560px;
+    margin-bottom: 32px;
+  }
+  .hero-btns { display: flex; gap: 14px; flex-wrap: wrap; }
+  .btn-hero { padding: 13px 28px; border-radius: 12px; font-size: 14px; font-weight: 700; cursor: pointer; border: none; transition: all .25s; }
+  .btn-hero-main { background: var(--blanco); color: var(--verde); }
+  .btn-hero-main:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(0,0,0,.2); }
+  .btn-hero-ghost { background: rgba(255,255,255,.15); color: var(--blanco); border: 2px solid rgba(255,255,255,.3); }
+  .btn-hero-ghost:hover { background: rgba(255,255,255,.25); }
+
+  /* ─── CARDS GRID ─── */
+  .cards-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 20px; margin-bottom: 40px; }
+  .card {
+    background: var(--blanco);
+    border-radius: 20px;
+    padding: 28px;
+    cursor: pointer;
+    transition: all .25s;
+    border: 2px solid transparent;
+    position: relative;
+    overflow: hidden;
+  }
+  .card:hover { transform: translateY(-4px); box-shadow: var(--sombra); border-color: var(--verde-claro); }
+  .card-icon {
+    width: 52px; height: 52px;
+    border-radius: 14px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 26px;
+    margin-bottom: 16px;
+  }
+  .card-icon.green { background: #D8F3DC; }
+  .card-icon.orange { background: #FFE8DF; }
+  .card-icon.blue { background: #DAE8FF; }
+  .card-icon.yellow { background: #FFF3CC; }
+  .card h3 { font-family: 'Fraunces', serif; font-size: 20px; font-weight: 700; margin-bottom: 8px; }
+  .card p { font-size: 13.5px; color: var(--gris); line-height: 1.6; }
+  .card-arrow {
+    position: absolute; right: 20px; bottom: 20px;
+    width: 32px; height: 32px;
+    background: var(--verde);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    color: var(--blanco); font-size: 16px;
+    opacity: 0; transition: opacity .2s;
+  }
+  .card:hover .card-arrow { opacity: 1; }
+
+  /* ─── SECTION TITLE ─── */
+  .section-title {
+    font-family: 'Fraunces', serif;
+    font-size: 38px; font-weight: 900;
+    margin-bottom: 8px; line-height: 1.1;
+  }
+  .section-sub {
+    font-size: 15px; color: var(--gris);
+    margin-bottom: 36px; max-width: 600px; line-height: 1.6;
+  }
+
+  /* ─── SEMÁFORO ─── */
+  .semaforo-container { display: flex; flex-direction: column; gap: 16px; margin-bottom: 36px; }
+  .semaforo-item {
+    display: flex; align-items: flex-start; gap: 20px;
+    background: var(--blanco);
+    border-radius: 16px;
+    padding: 24px 28px;
+    border-left: 6px solid transparent;
+    transition: all .25s;
+    cursor: pointer;
+  }
+  .semaforo-item.rojo { border-left-color: var(--rojo); }
+  .semaforo-item.amarillo { border-left-color: var(--amarillo); }
+  .semaforo-item.verde { border-left-color: var(--verde-claro); }
+  .semaforo-item:hover { box-shadow: var(--sombra); transform: translateX(4px); }
+  .semaforo-dot {
+    width: 48px; height: 48px;
+    border-radius: 50%;
+    flex-shrink: 0;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 22px; font-weight: 900;
+    color: var(--blanco);
+  }
+  .dot-rojo { background: var(--rojo); }
+  .dot-amarillo { background: var(--amarillo); color: var(--azul); }
+  .dot-verde { background: var(--verde-claro); }
+  .semaforo-text h4 { font-size: 17px; font-weight: 700; margin-bottom: 4px; }
+  .semaforo-text p { font-size: 13.5px; color: var(--gris); line-height: 1.6; }
+  .semaforo-badge {
+    margin-left: auto;
+    padding: 4px 12px;
+    border-radius: 20px;
+    font-size: 11px; font-weight: 700;
+    font-family: 'Space Mono', monospace;
+    flex-shrink: 0;
+  }
+  .badge-rojo { background: #FFEBEE; color: var(--rojo); }
+  .badge-amarillo { background: #FFF8E1; color: #B7791F; }
+  .badge-verde { background: #E8F5E9; color: var(--verde); }
+
+  /* ─── FORMULARIO ─── */
+  .form-card {
+    background: var(--blanco);
+    border-radius: 24px;
+    padding: 40px;
+    max-width: 680px;
+    box-shadow: var(--sombra);
+  }
+  .form-notice {
+    background: linear-gradient(135deg, #E8F5E9, #D8F3DC);
+    border-radius: 12px;
+    padding: 16px 20px;
+    display: flex; gap: 12px; align-items: flex-start;
+    margin-bottom: 28px;
+  }
+  .form-notice span { font-size: 13.5px; line-height: 1.6; color: var(--verde); font-weight: 500; }
+  .form-group { margin-bottom: 22px; }
+  .form-group label {
+    display: block;
+    font-size: 13px; font-weight: 600;
+    margin-bottom: 8px; color: var(--azul);
+    letter-spacing: .3px;
+  }
+  .form-group label .optional { font-weight: 400; color: var(--gris); font-size: 11px; margin-left: 6px; }
+  .form-control {
+    width: 100%;
+    padding: 12px 16px;
+    border: 2px solid #E5E7EB;
+    border-radius: 10px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 14px;
+    transition: border-color .2s;
+    background: var(--crema);
+    color: var(--azul);
+  }
+  .form-control:focus { outline: none; border-color: var(--verde-claro); background: var(--blanco); }
+  select.form-control { cursor: pointer; }
+  textarea.form-control { resize: vertical; min-height: 110px; }
+  .radio-group { display: flex; flex-direction: column; gap: 10px; }
+  .radio-opt {
+    display: flex; align-items: center; gap: 12px;
+    padding: 12px 16px;
+    border: 2px solid #E5E7EB;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: all .2s;
+    font-size: 14px;
+  }
+  .radio-opt:hover { border-color: var(--verde-claro); background: #F0FFF4; }
+  .radio-opt input[type=radio] { accent-color: var(--verde); width: 16px; height: 16px; }
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+  .btn-submit {
+    width: 100%;
+    padding: 15px;
+    background: var(--verde);
+    color: var(--blanco);
+    border: none;
+    border-radius: 12px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 15px; font-weight: 700;
+    cursor: pointer;
+    transition: all .25s;
+    margin-top: 8px;
+    letter-spacing: .3px;
+  }
+  .btn-submit:hover { background: #235c42; transform: translateY(-2px); box-shadow: 0 6px 20px rgba(45,106,79,.3); }
+
+  /* ─── RECURSOS ─── */
+  .recursos-tabs { display: flex; gap: 8px; margin-bottom: 28px; flex-wrap: wrap; }
+  .tab-btn {
+    padding: 9px 20px;
+    border-radius: 30px;
+    border: 2px solid #E5E7EB;
+    background: var(--blanco);
+    font-size: 13px; font-weight: 600;
+    cursor: pointer;
+    transition: all .2s;
+    color: var(--gris);
+  }
+  .tab-btn.active, .tab-btn:hover { background: var(--verde); border-color: var(--verde); color: var(--blanco); }
+  .recursos-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 18px; }
+  .recurso-card {
+    background: var(--blanco);
+    border-radius: 18px;
+    padding: 24px 20px;
+    transition: all .25s;
+    border: 2px solid transparent;
+    cursor: pointer;
+  }
+  .recurso-card:hover { border-color: var(--verde-claro); box-shadow: var(--sombra); transform: translateY(-3px); }
+  .recurso-icon {
+    width: 48px; height: 48px;
+    border-radius: 12px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 24px; margin-bottom: 14px;
+  }
+  .pdf { background: #FFEBEE; }
+  .doc { background: #E3F2FD; }
+  .vid { background: #F3E5F5; }
+  .recurso-card h4 { font-size: 14.5px; font-weight: 700; margin-bottom: 6px; line-height: 1.3; }
+  .recurso-card p { font-size: 12px; color: var(--gris); margin-bottom: 14px; line-height: 1.5; }
+  .recurso-meta { display: flex; justify-content: space-between; align-items: center; }
+  .recurso-meta span { font-family: 'Space Mono', monospace; font-size: 10px; color: var(--gris); }
+  .dl-btn {
+    width: 30px; height: 30px;
+    background: var(--verde);
+    border-radius: 8px;
+    display: flex; align-items: center; justify-content: center;
+    color: var(--blanco); font-size: 14px;
+    transition: all .2s;
+  }
+  .dl-btn:hover { background: #235c42; transform: scale(1.1); }
+
+  /* ─── STATS ─── */
+  .stats-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 18px; margin-bottom: 40px; }
+  .stat-box {
+    background: var(--blanco);
+    border-radius: 16px;
+    padding: 24px;
+    text-align: center;
+  }
+  .stat-num {
+    font-family: 'Fraunces', serif;
+    font-size: 42px; font-weight: 900;
+    color: var(--verde);
+    line-height: 1;
+    margin-bottom: 6px;
+  }
+  .stat-label { font-size: 12.5px; color: var(--gris); line-height: 1.4; }
+
+  /* ─── MODAL ─── */
+  .modal-overlay {
+    display: none;
+    position: fixed; inset: 0;
+    background: rgba(29,53,87,.6);
+    backdrop-filter: blur(4px);
+    z-index: 200;
+    align-items: center; justify-content: center;
+  }
+  .modal-overlay.open { display: flex; }
+  .modal {
+    background: var(--blanco);
+    border-radius: 24px;
+    padding: 40px;
+    max-width: 500px; width: 90%;
+    animation: scaleIn .3s cubic-bezier(.34,1.56,.64,1);
+    position: relative;
+  }
+  @keyframes scaleIn { from { opacity: 0; transform: scale(.85); } to { opacity: 1; transform: none; } }
+  .modal-close {
+    position: absolute; top: 16px; right: 20px;
+    width: 32px; height: 32px;
+    background: #F3F4F6;
+    border: none; border-radius: 50%;
+    cursor: pointer; font-size: 18px;
+    display: flex; align-items: center; justify-content: center;
+    transition: background .2s;
+  }
+  .modal-close:hover { background: #E5E7EB; }
+  .modal h3 { font-family: 'Fraunces', serif; font-size: 26px; font-weight: 800; margin-bottom: 12px; }
+  .modal p { font-size: 14px; color: var(--gris); line-height: 1.7; margin-bottom: 24px; }
+  .modal-actions { display: flex; gap: 12px; justify-content: flex-end; }
+
+  /* ─── SUCCESS TOAST ─── */
+  .toast {
+    position: fixed; bottom: 30px; right: 30px;
+    background: var(--verde);
+    color: var(--blanco);
+    padding: 14px 22px;
+    border-radius: 12px;
+    font-size: 14px; font-weight: 600;
+    display: flex; align-items: center; gap: 10px;
+    box-shadow: 0 8px 24px rgba(45,106,79,.4);
+    transform: translateY(80px); opacity: 0;
+    transition: all .4s cubic-bezier(.34,1.56,.64,1);
+    z-index: 300;
+  }
+  .toast.show { transform: none; opacity: 1; }
+
+  /* ─── CONTENT ARTICLE ─── */
+  .article-section { background: var(--blanco); border-radius: 20px; padding: 36px; margin-bottom: 20px; }
+  .article-section h3 { font-family: 'Fraunces', serif; font-size: 24px; font-weight: 800; margin-bottom: 14px; color: var(--azul); }
+  .article-section p { font-size: 14.5px; line-height: 1.8; color: #374151; margin-bottom: 12px; }
+  .article-section ul { padding-left: 20px; }
+  .article-section li { font-size: 14.5px; line-height: 1.8; color: #374151; margin-bottom: 6px; }
+  .highlight-box {
+    background: linear-gradient(135deg, #E8F5E9, #D8F3DC);
+    border-radius: 12px;
+    padding: 18px 22px;
+    border-left: 4px solid var(--verde);
+    margin: 20px 0;
+  }
+  .highlight-box p { margin: 0; font-weight: 500; color: var(--verde); }
+
+  /* ─── RESPONSIVE ─── */
+  .hamburger {
+    display: none;
+    position: fixed; top: 14px; left: 14px;
+    z-index: 200;
+    background: var(--azul);
+    border: none; border-radius: 10px;
+    width: 40px; height: 40px;
+    cursor: pointer;
+    flex-direction: column; justify-content: center; align-items: center; gap: 5px;
+  }
+  .hamburger span { display: block; width: 22px; height: 2px; background: var(--blanco); border-radius: 2px; }
+
+  @media (max-width: 768px) {
+    .sidebar { transform: translateX(-100%); }
+    .sidebar.open { transform: none; }
+    .main { margin-left: 0; }
+    .hamburger { display: flex; }
+    .page { padding: 24px 20px; }
+    .hero { padding: 40px 28px; }
+    .hero h1 { font-size: 34px; }
+    .form-row { grid-template-columns: 1fr; }
+    .topbar { padding: 14px 20px; }
+  }
+
+  .overlay-sidebar {
+    display: none;
+    position: fixed; inset: 0;
+    background: rgba(0,0,0,.4);
+    z-index: 99;
+  }
+  .overlay-sidebar.open { display: block; }
+
+  /* ─── QUIZ ─── */
+  .quiz-card { background: var(--blanco); border-radius: 20px; padding: 36px; margin-bottom: 20px; }
+  .quiz-q { font-size: 17px; font-weight: 700; margin-bottom: 18px; line-height: 1.5; }
+  .quiz-opts { display: flex; flex-direction: column; gap: 10px; }
+  .quiz-opt {
+    padding: 13px 18px; border-radius: 10px;
+    border: 2px solid #E5E7EB;
+    cursor: pointer; font-size: 14px;
+    transition: all .2s; text-align: left;
+    background: var(--crema);
+    color: var(--azul); font-family: 'DM Sans', sans-serif;
+  }
+  .quiz-opt:hover { border-color: var(--verde-claro); background: #F0FFF4; }
+  .quiz-opt.correct { border-color: var(--verde); background: #E8F5E9; color: var(--verde); font-weight: 600; }
+  .quiz-opt.wrong { border-color: var(--rojo); background: #FFEBEE; color: var(--rojo); }
+  .quiz-feedback { margin-top: 14px; padding: 12px 16px; border-radius: 10px; font-size: 13.5px; font-weight: 500; display: none; }
+  .quiz-feedback.ok { background: #E8F5E9; color: var(--verde); display: block; }
+  .quiz-feedback.no { background: #FFEBEE; color: var(--rojo); display: block; }
+  .quiz-nav { display: flex; justify-content: space-between; align-items: center; margin-top: 20px; }
+  .quiz-progress-text { font-family: 'Space Mono', monospace; font-size: 12px; color: var(--gris); }
+  .progress-bar-wrap { background: #E5E7EB; border-radius: 20px; height: 6px; margin-bottom: 28px; }
+  .progress-bar-fill { background: var(--verde); height: 6px; border-radius: 20px; transition: width .4s ease; }
+</style>
+</head>
+<body>
+
+<!-- Hamburger -->
+<button class="hamburger" id="hamburger" aria-label="Abrir menú">
+  <span></span><span></span><span></span>
+</button>
+<div class="overlay-sidebar" id="sidebarOverlay"></div>
+
+<!-- SIDEBAR -->
+<aside class="sidebar" id="sidebar">
+  <div class="sidebar-logo">
+    <div class="badge">MIPAE · 2025</div>
+    <h2>Manual<br>Digital</h2>
+    <p>Prevención del Bullying<br>U.E. Matilde Hidalgo de Procel</p>
+  </div>
+  <nav class="nav-menu">
+    <div class="nav-section-label">Inicio</div>
+    <div class="nav-item active" data-page="home">
+      <span class="icon">🏠</span> Pantalla Principal
+    </div>
+    <div class="nav-section-label">Módulos</div>
+    <div class="nav-item" data-page="conceptos">
+      <span class="icon">📖</span> ¿Qué es el Bullying?
+    </div>
+    <div class="nav-item" data-page="semaforo">
+      <span class="icon">🚦</span> Semáforo de Alerta
+    </div>
+    <div class="nav-item" data-page="reporte">
+      <span class="icon">📋</span> Reporte Seguro
+    </div>
+    <div class="nav-item" data-page="recursos">
+      <span class="icon">📁</span> Banco de Recursos
+    </div>
+    <div class="nav-item" data-page="quiz">
+      <span class="icon">🧠</span> Autoevaluación
+    </div>
+    <div class="nav-section-label">Comunidad</div>
+    <div class="nav-item" data-page="estudiantes">
+      <span class="icon">🎒</span> Zona Estudiantes
+    </div>
+    <div class="nav-item" data-page="docentes">
+      <span class="icon">👩‍🏫</span> Zona Docentes
+    </div>
+    <div class="nav-item" data-page="familias">
+      <span class="icon">👨‍👩‍👧</span> Zona Familias
+    </div>
+  </nav>
+  <div class="sidebar-footer">
+    © 2025 · Unidad Educativa<br>Matilde Hidalgo de Procel
+  </div>
+</aside>
+
+<!-- MAIN -->
+<main class="main">
+
+  <!-- TOP BAR -->
+  <div class="topbar">
+    <div class="topbar-breadcrumb" id="breadcrumb">MIPAE → Inicio</div>
+    <div class="topbar-actions">
+      <button class="btn btn-outline" onclick="window.print()">⬇ Descargar</button>
+      <button class="btn btn-primary" onclick="showPage('reporte')">📋 Reportar</button>
+    </div>
+  </div>
+
+  <!-- PAGE: HOME -->
+  <section class="page active" id="page-home">
+    <div class="hero">
+      <div class="hero-tag">MANUAL INTERACTIVO · EDICIÓN 2025</div>
+      <h1>Juntos contra<br>el <em>Bullying</em></h1>
+      <p>Un espacio digital seguro para detectar, prevenir y actuar frente al acoso escolar en la Educación Básica Superior.</p>
+      <div class="hero-btns">
+        <button class="btn-hero btn-hero-main" onclick="showPage('semaforo')">🚦 Ver Semáforo</button>
+        <button class="btn-hero btn-hero-ghost" onclick="showPage('reporte')">📋 Hacer un reporte</button>
+      </div>
+    </div>
+
+    <div class="stats-row">
+      <div class="stat-box">
+        <div class="stat-num">4</div>
+        <div class="stat-label">Módulos de<br>aprendizaje</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-num">18+</div>
+        <div class="stat-label">Recursos<br>descargables</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-num">100%</div>
+        <div class="stat-label">Reportes<br>anónimos</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-num">3</div>
+        <div class="stat-label">Comunidades<br>de apoyo</div>
+      </div>
+    </div>
+
+    <h2 class="section-title">¿Qué encontrarás aquí?</h2>
+    <p class="section-sub">Navega por los módulos diseñados para estudiantes, docentes y familias de la U.E. Matilde Hidalgo de Procel.</p>
+
+    <div class="cards-grid">
+      <div class="card" onclick="showPage('conceptos')">
+        <div class="card-icon green">📖</div>
+        <h3>¿Qué es el Bullying?</h3>
+        <p>Aprende a identificar las formas de acoso escolar: físico, verbal, social y ciberbullying.</p>
+        <div class="card-arrow">→</div>
+      </div>
+      <div class="card" onclick="showPage('semaforo')">
+        <div class="card-icon orange">🚦</div>
+        <h3>Semáforo de Alerta</h3>
+        <p>Evalúa el nivel de riesgo de una situación y conoce los pasos a seguir según el semáforo.</p>
+        <div class="card-arrow">→</div>
+      </div>
+      <div class="card" onclick="showPage('reporte')">
+        <div class="card-icon blue">📋</div>
+        <h3>Reporte Seguro</h3>
+        <p>Formulario anónimo para reportar situaciones de bullying de forma segura y confidencial.</p>
+        <div class="card-arrow">→</div>
+      </div>
+      <div class="card" onclick="showPage('recursos')">
+        <div class="card-icon yellow">📁</div>
+        <h3>Banco de Recursos</h3>
+        <p>Guías, fichas y materiales descargables para docentes, estudiantes y familias.</p>
+        <div class="card-arrow">→</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PAGE: CONCEPTOS -->
+  <section class="page" id="page-conceptos">
+    <h1 class="section-title">¿Qué es el Bullying?</h1>
+    <p class="section-sub">Comprende la naturaleza del acoso escolar para poder identificarlo y actuar a tiempo.</p>
+
+    <div class="article-section">
+      <h3>Definición</h3>
+      <p>El bullying o acoso escolar es una forma de violencia repetida e intencional que se produce entre pares en el contexto escolar. Se caracteriza por un desequilibrio de poder entre quien agrede y quien es agredido, y puede manifestarse de múltiples formas.</p>
+      <div class="highlight-box">
+        <p>⚠️ El bullying NO es "cosa de niños" ni una etapa normal del desarrollo. Requiere intervención adulta inmediata y sostenida.</p>
+      </div>
+    </div>
+
+    <div class="cards-grid">
+      <div class="card">
+        <div class="card-icon green">👊</div>
+        <h3>Físico</h3>
+        <p>Golpes, empujones, jalones de cabello, daño a pertenencias. Es el tipo más visible y fácil de identificar.</p>
+      </div>
+      <div class="card">
+        <div class="card-icon orange">💬</div>
+        <h3>Verbal</h3>
+        <p>Insultos, apodos hirientes, burlas, amenazas verbales y comentarios denigrantes de forma repetida.</p>
+      </div>
+      <div class="card">
+        <div class="card-icon blue">🙈</div>
+        <h3>Social / Relacional</h3>
+        <p>Exclusión deliberada de grupos, rumores, manipulación de amistades y aislamiento social.</p>
+      </div>
+      <div class="card">
+        <div class="card-icon yellow">📱</div>
+        <h3>Ciberbullying</h3>
+        <p>Acoso a través de redes sociales, mensajes de texto, publicación de imágenes sin consentimiento.</p>
+      </div>
+    </div>
+
+    <div class="article-section">
+      <h3>Señales de alerta en la víctima</h3>
+      <ul>
+        <li>Cambios bruscos de humor o comportamiento</li>
+        <li>Resistencia o negativa a asistir a la escuela</li>
+        <li>Pérdida de amigos o aislamiento social</li>
+        <li>Descenso repentino en el rendimiento académico</li>
+        <li>Llegada a casa con ropa rota o pertenencias dañadas</li>
+        <li>Pesadillas frecuentes, insomnio o quejas físicas (dolor de estómago, cabeza)</li>
+        <li>Cambios en el uso del celular: apagarlo al llegar a casa o mostrarse angustiado al revisarlo</li>
+      </ul>
+    </div>
+
+    <div class="article-section">
+      <h3>Marco Legal — Ecuador</h3>
+      <p>El Estado ecuatoriano protege a niñas, niños y adolescentes frente al bullying a través del <strong>Código de la Niñez y Adolescencia (Art. 50, 67, 68)</strong> y la <strong>Ley Orgánica de Educación Intercultural (LOEI, Art. 347)</strong>, que obligan a las instituciones educativas a garantizar ambientes seguros y libres de violencia.</p>
+      <p>El <strong>Ministerio de Educación del Ecuador</strong> establece protocolos específicos de actuación que deben ser aplicados por todos los actores de la comunidad educativa.</p>
+    </div>
+  </section>
+
+  <!-- PAGE: SEMÁFORO -->
+  <section class="page" id="page-semaforo">
+    <h1 class="section-title">Semáforo de Alerta</h1>
+    <p class="section-sub">Identifica el nivel de riesgo de la situación para tomar la acción más adecuada.</p>
+
+    <div class="semaforo-container">
+      <div class="semaforo-item rojo" onclick="openModal('rojo')">
+        <div class="semaforo-dot dot-rojo">🔴</div>
+        <div class="semaforo-text">
+          <h4>NIVEL ROJO — Riesgo Alto</h4>
+          <p>Violencia física con lesiones, amenazas graves, ciberbullying con difusión de imágenes íntimas, o signos de autolesión en la víctima. Requiere intervención INMEDIATA de autoridades y familia.</p>
+        </div>
+        <span class="semaforo-badge badge-rojo">URGENTE</span>
+      </div>
+
+      <div class="semaforo-item amarillo" onclick="openModal('amarillo')">
+        <div class="semaforo-dot dot-amarillo">🟡</div>
+        <div class="semaforo-text">
+          <h4>NIVEL AMARILLO — Riesgo Moderado</h4>
+          <p>Insultos repetidos, exclusión social persistente, burlas frecuentes o acoso verbal que afecta la autoestima. El docente tutor debe intervenir y notificar al DECE.</p>
+        </div>
+        <span class="semaforo-badge badge-amarillo">ATENCIÓN</span>
+      </div>
+
+      <div class="semaforo-item verde" onclick="openModal('verde')">
+        <div class="semaforo-dot dot-verde">🟢</div>
+        <div class="semaforo-text">
+          <h4>NIVEL VERDE — Riesgo Bajo</h4>
+          <p>Conflictos puntuales entre pares, discusiones ocasionales o malentendidos sin patrón repetitivo. Mediación entre estudiantes y seguimiento docente es suficiente.</p>
+        </div>
+        <span class="semaforo-badge badge-verde">MONITOREO</span>
+      </div>
+    </div>
+
+    <div class="article-section">
+      <h3>¿Cómo usar el semáforo?</h3>
+      <p>Observa la situación durante al menos 3 días antes de clasificarla. Considera la <strong>frecuencia</strong> (¿cuántas veces?), la <strong>intensidad</strong> (¿qué tan grave?) y el <strong>impacto</strong> en la víctima. Si dudas entre dos niveles, siempre escoge el más alto y actúa en consecuencia.</p>
+      <div class="highlight-box">
+        <p>💡 Pulsa sobre cada nivel del semáforo para ver el protocolo de actuación detallado.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- PAGE: REPORTE -->
+  <section class="page" id="page-reporte">
+    <h1 class="section-title">Reporte Seguro y Anónimo</h1>
+    <p class="section-sub">Tu reporte es completamente confidencial. Solo el personal autorizado del DECE puede acceder a esta información.</p>
+
+    <div class="form-card">
+      <div class="form-notice">
+        <span>🔒</span>
+        <span><strong>100% Anónimo:</strong> No estás obligado/a a identificarte. Si lo haces, tus datos serán tratados con absoluta confidencialidad por el equipo del DECE.</span>
+      </div>
+
+      <form id="reporteForm" onsubmit="submitReport(event)">
+        <div class="form-group">
+          <label>¿Quién reporta? <span class="optional">(opcional, anónimo)</span></label>
+          <div class="radio-group">
+            <label class="radio-opt"><input type="radio" name="quien" value="estudiante"> Soy estudiante</label>
+            <label class="radio-opt"><input type="radio" name="quien" value="docente"> Soy docente / personal</label>
+            <label class="radio-opt"><input type="radio" name="quien" value="familia"> Soy familiar</label>
+            <label class="radio-opt"><input type="radio" name="quien" value="anonimo" checked> Prefiero no decir (anónimo)</label>
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label>Nivel del semáforo</label>
+            <select class="form-control" required>
+              <option value="">Selecciona un nivel...</option>
+              <option>🔴 Rojo — Urgente</option>
+              <option>🟡 Amarillo — Atención</option>
+              <option>🟢 Verde — Monitoreo</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Tipo de acoso</label>
+            <select class="form-control" required>
+              <option value="">Selecciona...</option>
+              <option>Físico</option>
+              <option>Verbal</option>
+              <option>Social / Relacional</option>
+              <option>Ciberbullying</option>
+              <option>Mixto / No sé</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label>Año / Paralelo donde ocurre <span class="optional">(opcional)</span></label>
+          <select class="form-control">
+            <option value="">Selecciona...</option>
+            <option>8° EGB — A</option>
+            <option>8° EGB — B</option>
+            <option>9° EGB — A</option>
+            <option>9° EGB — B</option>
+            <option>10° EGB — A</option>
+            <option>10° EGB — B</option>
+            <option>No sé / Prefiero no decir</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label>Describe la situación <span style="color:var(--rojo)">*</span></label>
+          <textarea class="form-control" placeholder="Describe qué está pasando, cuándo ocurre y si sabes quiénes están involucrados. No es necesario mencionar nombres." required></textarea>
+        </div>
+
+        <div class="form-group">
+          <label>¿Cuánto tiempo lleva ocurriendo?</label>
+          <div class="radio-group">
+            <label class="radio-opt"><input type="radio" name="tiempo" value="dias"> Pocos días</label>
+            <label class="radio-opt"><input type="radio" name="tiempo" value="semanas"> Varias semanas</label>
+            <label class="radio-opt"><input type="radio" name="tiempo" value="meses"> Más de un mes</label>
+            <label class="radio-opt"><input type="radio" name="tiempo" value="nosé"> No sé</label>
+          </div>
+        </div>
+
+        <button type="submit" class="btn-submit">🔒 Enviar reporte de forma segura</button>
+      </form>
+    </div>
+  </section>
+
+  <!-- PAGE: RECURSOS -->
+  <section class="page" id="page-recursos">
+    <h1 class="section-title">Banco de Recursos</h1>
+    <p class="section-sub">Descarga guías, fichas y materiales didácticos para toda la comunidad educativa.</p>
+
+    <div class="recursos-tabs">
+      <button class="tab-btn active" onclick="filterRecursos('todos', this)">Todos</button>
+      <button class="tab-btn" onclick="filterRecursos('docentes', this)">Docentes</button>
+      <button class="tab-btn" onclick="filterRecursos('estudiantes', this)">Estudiantes</button>
+      <button class="tab-btn" onclick="filterRecursos('familias', this)">Familias</button>
+      <button class="tab-btn" onclick="filterRecursos('dece', this)">DECE</button>
+    </div>
+
+    <div class="recursos-grid" id="recursosGrid">
+      <!-- Cards will be rendered by JS -->
+    </div>
+  </section>
+
+  <!-- PAGE: QUIZ -->
+  <section class="page" id="page-quiz">
+    <h1 class="section-title">Autoevaluación</h1>
+    <p class="section-sub">Comprueba cuánto has aprendido sobre la prevención del bullying.</p>
+
+    <div class="quiz-card">
+      <div class="progress-bar-wrap">
+        <div class="progress-bar-fill" id="quizBar" style="width:0%"></div>
+      </div>
+      <div id="quizContent"></div>
+    </div>
+  </section>
+
+  <!-- PAGE: ESTUDIANTES -->
+  <section class="page" id="page-estudiantes">
+    <h1 class="section-title">Zona Estudiantes 🎒</h1>
+    <p class="section-sub">Información y herramientas especialmente diseñadas para ti.</p>
+    <div class="article-section">
+      <h3>Si alguien te está haciendo bullying...</h3>
+      <p><strong>No es tu culpa.</strong> Lo que te está pasando no lo mereces y no estás solo/a. Habla con un adulto de confianza: tu profesor tutor, el DECE, o un familiar. También puedes usar el formulario anónimo de esta plataforma.</p>
+      <ul>
+        <li>✅ Guarda evidencias si es ciberbullying (capturas de pantalla)</li>
+        <li>✅ No respondas a las provocaciones ni te vengues</li>
+        <li>✅ Busca un amigo/a que te acompañe en los momentos difíciles</li>
+        <li>✅ Cuéntaselo a un adulto cuanto antes</li>
+      </ul>
+    </div>
+    <div class="article-section">
+      <h3>Si ves que le hacen bullying a alguien...</h3>
+      <p>Ser un <strong>testigo activo</strong> es clave para detener el bullying. No te quedes callado/a. Puedes ayudar sin enfrentarte directamente al agresor.</p>
+      <ul>
+        <li>✅ Apoya a la víctima después de la situación, hazle saber que no está sola</li>
+        <li>✅ Reporta la situación a un docente o usa el formulario anónimo</li>
+        <li>✅ No compartas ni difundas videos o fotos humillantes</li>
+      </ul>
+      <div class="highlight-box"><p>💬 "El bullying se alimenta del silencio. Tu voz tiene poder."</p></div>
+    </div>
+    <button class="btn btn-primary" style="margin-top:8px" onclick="showPage('reporte')">📋 Quiero hacer un reporte</button>
+  </section>
+
+  <!-- PAGE: DOCENTES -->
+  <section class="page" id="page-docentes">
+    <h1 class="section-title">Zona Docentes 👩‍🏫</h1>
+    <p class="section-sub">Protocolos, estrategias y recursos para la intervención y prevención en el aula.</p>
+    <div class="article-section">
+      <h3>Protocolo de actuación (MINEDUC)</h3>
+      <ol style="padding-left:20px">
+        <li style="margin-bottom:10px;font-size:14.5px;line-height:1.7"><strong>Detectar:</strong> Observar cambios conductuales, escuchar a estudiantes, revisar el clima del aula.</li>
+        <li style="margin-bottom:10px;font-size:14.5px;line-height:1.7"><strong>Contener:</strong> Atender a la víctima, garantizar su seguridad inmediata y separar a los involucrados.</li>
+        <li style="margin-bottom:10px;font-size:14.5px;line-height:1.7"><strong>Derivar:</strong> Comunicar al DECE y a las autoridades de la institución dentro de las siguientes 24 horas.</li>
+        <li style="margin-bottom:10px;font-size:14.5px;line-height:1.7"><strong>Registrar:</strong> Completar la ficha de registro del incidente con datos objetivos.</li>
+        <li style="margin-bottom:10px;font-size:14.5px;line-height:1.7"><strong>Seguir:</strong> Monitorear el caso y mantener comunicación con la familia y el DECE.</li>
+      </ol>
+    </div>
+    <div class="article-section">
+      <h3>Estrategias de prevención en el aula</h3>
+      <ul>
+        <li>Actividades de educación socioemocional al inicio de la jornada</li>
+        <li>Establecimiento de normas de convivencia construidas colectivamente</li>
+        <li>Uso del programa de mediación entre pares</li>
+        <li>Círculos restaurativos semanales</li>
+        <li>Comunicación fluida con familias</li>
+      </ul>
+    </div>
+    <button class="btn btn-primary" style="margin-top:8px" onclick="showPage('recursos')">📁 Ver recursos descargables</button>
+  </section>
+
+  <!-- PAGE: FAMILIAS -->
+  <section class="page" id="page-familias">
+    <h1 class="section-title">Zona Familias 👨‍👩‍👧</h1>
+    <p class="section-sub">Guías para acompañar a sus hijos y comunicarse con la institución educativa.</p>
+    <div class="article-section">
+      <h3>Señales que debo observar en casa</h3>
+      <ul>
+        <li>No quiere ir a la escuela o busca pretextos para faltar</li>
+        <li>Regresa a casa con ropa rota, objetos dañados o faltando cosas</li>
+        <li>Cambios de humor, tristeza persistente, nerviosismo</li>
+        <li>Pesadillas o problemas para dormir</li>
+        <li>Pide dinero extra o dice que le han robado</li>
+        <li>Se aleja de amigos que tenía antes</li>
+      </ul>
+    </div>
+    <div class="article-section">
+      <h3>¿Qué hacer si sospecho que mi hijo/a sufre bullying?</h3>
+      <p>Mantenga la calma y evite reacciones impulsivas. Escuche activamente sin juzgar ni restar importancia a lo que le cuenta. Evite decir frases como "¿por qué no te defiendes?" o "eso es normal a tu edad".</p>
+      <div class="highlight-box"><p>📞 Comuníquese con el tutor de grado o directamente con el DECE de la institución. Tiene derecho a solicitar una reunión en cualquier momento.</p></div>
+    </div>
+    <button class="btn btn-primary" style="margin-top:8px" onclick="showPage('reporte')">📋 Reportar una situación</button>
+  </section>
+
+</main>
+
+<!-- MODAL -->
+<div class="modal-overlay" id="modalOverlay">
+  <div class="modal">
+    <button class="modal-close" onclick="closeModal()">✕</button>
+    <h3 id="modalTitle">Protocolo</h3>
+    <p id="modalBody"></p>
+    <div class="modal-actions">
+      <button class="btn btn-outline" onclick="closeModal()">Cerrar</button>
+      <button class="btn btn-primary" onclick="showPage('reporte'); closeModal()">📋 Reportar ahora</button>
+    </div>
+  </div>
+</div>
+
+<!-- TOAST -->
+<div class="toast" id="toast">✅ Reporte enviado con éxito</div>
+
+<script>
+  // ─── NAVIGATION ───
+  const pages = {
+    home: 'MIPAE → Inicio',
+    conceptos: 'MIPAE → ¿Qué es el Bullying?',
+    semaforo: 'MIPAE → Semáforo de Alerta',
+    reporte: 'MIPAE → Reporte Seguro',
+    recursos: 'MIPAE → Banco de Recursos',
+    quiz: 'MIPAE → Autoevaluación',
+    estudiantes: 'MIPAE → Zona Estudiantes',
+    docentes: 'MIPAE → Zona Docentes',
+    familias: 'MIPAE → Zona Familias'
+  };
+
+  function showPage(id) {
+    document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+    document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+    document.getElementById('page-' + id).classList.add('active');
+    document.querySelector(`[data-page="${id}"]`).classList.add('active');
+    document.getElementById('breadcrumb').textContent = pages[id];
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+    closeSidebar();
+  }
+
+  document.querySelectorAll('.nav-item').forEach(item => {
+    item.addEventListener('click', () => showPage(item.dataset.page));
+  });
+
+  // ─── HAMBURGER ───
+  const hamburger = document.getElementById('hamburger');
+  const sidebar = document.getElementById('sidebar');
+  const overlay = document.getElementById('sidebarOverlay');
+
+  hamburger.addEventListener('click', () => {
+    sidebar.classList.toggle('open');
+    overlay.classList.toggle('open');
+  });
+  overlay.addEventListener('click', closeSidebar);
+
+  function closeSidebar() {
+    sidebar.classList.remove('open');
+    overlay.classList.remove('open');
+  }
+
+  // ─── MODAL SEMÁFORO ───
+  const modals = {
+    rojo: {
+      title: '🔴 Protocolo — Nivel Rojo (Urgente)',
+      body: `
+        <strong>Pasos inmediatos:</strong><br><br>
+        1. <strong>Contener</strong> la situación asegurando la integridad física de la víctima.<br>
+        2. <strong>Notificar</strong> a la Autoridad institucional y al DECE en menos de 24 horas.<br>
+        3. <strong>Informar</strong> a la familia de la víctima ese mismo día.<br>
+        4. <strong>Registrar</strong> el incidente con datos objetivos en la ficha oficial.<br>
+        5. Si hay lesiones físicas: <strong>atención médica y denuncia</strong> ante la Junta Cantonal de Protección de Derechos.<br>
+        6. <strong>Seguimiento</strong> continuo con apoyo psicológico del DECE.
+      `
+    },
+    amarillo: {
+      title: '🟡 Protocolo — Nivel Amarillo (Atención)',
+      body: `
+        <strong>Pasos a seguir:</strong><br><br>
+        1. El docente tutor <strong>dialoga</strong> por separado con la víctima y el agresor.<br>
+        2. <strong>Derivar al DECE</strong> para acompañamiento y seguimiento del caso.<br>
+        3. <strong>Comunicar</strong> a las familias de ambas partes en los próximos 3 días.<br>
+        4. Establecer un <strong>plan de acción</strong> consensuado con el DECE.<br>
+        5. <strong>Monitoreo</strong> semanal durante mínimo 4 semanas.
+      `
+    },
+    verde: {
+      title: '🟢 Protocolo — Nivel Verde (Monitoreo)',
+      body: `
+        <strong>Acciones recomendadas:</strong><br><br>
+        1. El docente facilita una <strong>mediación</strong> entre los estudiantes involucrados.<br>
+        2. Reforzar las <strong>normas de convivencia</strong> en el aula.<br>
+        3. Informar al DECE de forma preventiva para <strong>registro</strong>.<br>
+        4. <strong>Observar</strong> durante las próximas semanas si la situación escala.<br>
+        5. Si se repite, reclasificar como nivel Amarillo.
+      `
+    }
+  };
+
+  function openModal(nivel) {
+    document.getElementById('modalTitle').textContent = modals[nivel].title;
+    document.getElementById('modalBody').innerHTML = modals[nivel].body;
+    document.getElementById('modalOverlay').classList.add('open');
+  }
+
+  function closeModal() {
+    document.getElementById('modalOverlay').classList.remove('open');
+  }
+
+  document.getElementById('modalOverlay').addEventListener('click', function(e) {
+    if (e.target === this) closeModal();
+  });
+
+  // ─── FORM SUBMIT ───
+  function submitReport(e) {
+    e.preventDefault();
+    const toast = document.getElementById('toast');
+    toast.classList.add('show');
+    setTimeout(() => toast.classList.remove('show'), 4000);
+    e.target.reset();
+  }
+
+  // ─── RECURSOS ───
+  const recursos = [
+    { cat: 'docentes', icon: '📄', tipo: 'pdf', titulo: 'Guía de detección temprana para tutores', desc: 'Protocolo de observación del aula y fichas de registro.', tam: '1.2 MB' },
+    { cat: 'docentes', icon: '📝', tipo: 'doc', titulo: 'Ficha de reporte de incidentes DECE', desc: 'Formato oficial para el registro de casos de bullying.', tam: '340 KB' },
+    { cat: 'docentes', icon: '📄', tipo: 'pdf', titulo: 'Actividades SEL para el aula (8°–10°)', desc: 'Secuencias didácticas de educación socioemocional.', tam: '2.8 MB' },
+    { cat: 'estudiantes', icon: '📄', tipo: 'pdf', titulo: 'Infografía: ¿Qué es y qué no es bullying?', desc: 'Material visual para trabajar en clase.', tam: '890 KB' },
+    { cat: 'estudiantes', icon: '📄', tipo: 'pdf', titulo: 'Mis derechos como estudiante', desc: 'Versión simplificada del Código de la Niñez.', tam: '520 KB' },
+    { cat: 'estudiantes', icon: '🎬', tipo: 'vid', titulo: 'Video: Ser un testigo activo', desc: 'Cómo ayudar sin exponerse al agredido.', tam: '45 MB' },
+    { cat: 'familias', icon: '📄', tipo: 'pdf', titulo: 'Guía para familias: señales de alerta', desc: 'Qué observar en casa y cómo comunicarse con la escuela.', tam: '760 KB' },
+    { cat: 'familias', icon: '📄', tipo: 'pdf', titulo: 'Conversaciones difíciles con sus hijos', desc: 'Guía práctica para hablar sobre bullying en familia.', tam: '980 KB' },
+    { cat: 'dece', icon: '📝', tipo: 'doc', titulo: 'Plan de intervención psicosocial MIPAE', desc: 'Protocolo completo del DECE para casos de acoso.', tam: '1.8 MB' },
+    { cat: 'dece', icon: '📄', tipo: 'pdf', titulo: 'Matrices de seguimiento de casos', desc: 'Herramienta de monitoreo mensual para el DECE.', tam: '430 KB' },
+    { cat: 'docentes', icon: '📄', tipo: 'pdf', titulo: 'Ciberbullying: Guía práctica docente', desc: 'Cómo detectar y actuar en casos de acoso digital.', tam: '1.1 MB' },
+    { cat: 'familias', icon: '🎬', tipo: 'vid', titulo: 'Webinar: Ciberbullying y redes sociales', desc: 'Sesión informativa para familias (60 min).', tam: '320 MB' },
+  ];
+
+  function renderRecursos(filter = 'todos') {
+    const grid = document.getElementById('recursosGrid');
+    const filtered = filter === 'todos' ? recursos : recursos.filter(r => r.cat === filter);
+    grid.innerHTML = filtered.map(r => `
+      <div class="recurso-card">
+        <div class="recurso-icon ${r.tipo}">${r.icon}</div>
+        <h4>${r.titulo}</h4>
+        <p>${r.desc}</p>
+        <div class="recurso-meta">
+          <span>${r.tam} · ${r.cat.toUpperCase()}</span>
+          <div class="dl-btn" onclick="showToast('⬇ Descargando...')">⬇</div>
+        </div>
+      </div>
+    `).join('');
+  }
+
+  function filterRecursos(cat, btn) {
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    renderRecursos(cat);
+  }
+
+  renderRecursos();
+
+  function showToast(msg) {
+    const toast = document.getElementById('toast');
+    toast.textContent = msg;
+    toast.classList.add('show');
+    setTimeout(() => toast.classList.remove('show'), 3000);
+  }
+
+  // ─── QUIZ ───
+  const quizData = [
+    {
+      q: '¿Cuál de las siguientes situaciones ES bullying?',
+      opts: [
+        'Juan y Pedro se pelean una vez por un malentendido.',
+        'Ana llama "gorda" a Carmen todos los días durante semanas.',
+        'Luis no quiso jugar con Marcos un recreo.',
+        'Sofía y Valeria tuvieron un desacuerdo en clase.'
+      ],
+      correct: 1,
+      feedback: '✅ ¡Correcto! El bullying es repetido e intencional. "Ana llama gorda a Carmen todos los días" cumple esas características.'
+    },
+    {
+      q: '¿Qué nivel del semáforo corresponde a amenazas graves con lesiones físicas?',
+      opts: ['Verde', 'Amarillo', 'Naranja', 'Rojo'],
+      correct: 3,
+      feedback: '✅ ¡Correcto! Las amenazas graves o lesiones físicas son nivel ROJO y requieren intervención inmediata.'
+    },
+    {
+      q: 'Si eres testigo de bullying, la mejor acción es:',
+      opts: [
+        'Ignorarlo, no es tu problema.',
+        'Grabar un video y publicarlo en redes.',
+        'Apoyar a la víctima y reportar a un adulto.',
+        'Reírte para no quedar mal con el grupo.'
+      ],
+      correct: 2,
+      feedback: '✅ ¡Correcto! Los testigos activos son fundamentales para detener el bullying. Apoyar y reportar marca la diferencia.'
+    },
+    {
+      q: '¿El ciberbullying puede ocurrir fuera del horario escolar?',
+      opts: [
+        'No, solo ocurre dentro de la escuela.',
+        'Sí, puede ocurrir en cualquier momento y lugar.',
+        'Solo si los involucrados están en el mismo salón.',
+        'Solo durante los fines de semana.'
+      ],
+      correct: 1,
+      feedback: '✅ ¡Correcto! El ciberbullying no tiene horario: ocurre a través de dispositivos en cualquier momento del día.'
+    },
+    {
+      q: '¿Cuánto tiempo tiene el docente para notificar al DECE en un caso de nivel rojo?',
+      opts: ['Una semana', '3 días', '24 horas', 'Un mes'],
+      correct: 2,
+      feedback: '✅ ¡Correcto! Los casos de nivel rojo deben ser notificados al DECE y autoridades en menos de 24 horas.'
+    }
+  ];
+
+  let qIdx = 0;
+  let score = 0;
+  let answered = false;
+
+  function renderQuiz() {
+    if (qIdx >= quizData.length) {
+      document.getElementById('quizContent').innerHTML = `
+        <div style="text-align:center;padding:20px 0">
+          <div style="font-size:64px;margin-bottom:16px">${score >= 4 ? '🎉' : score >= 3 ? '👍' : '📚'}</div>
+          <h3 style="font-family:Fraunces,serif;font-size:28px;font-weight:900;margin-bottom:10px">
+            ${score} de ${quizData.length} correctas
+          </h3>
+          <p style="color:var(--gris);font-size:15px;margin-bottom:28px">
+            ${score === 5 ? '¡Excelente! Dominas los conceptos de prevención del bullying.' : score >= 3 ? 'Buen trabajo. Repasa los módulos para completar tu conocimiento.' : 'Te recomendamos revisar los módulos antes de intentarlo de nuevo.'}
+          </p>
+          <button class="btn btn-primary" onclick="restartQuiz()">🔄 Intentar de nuevo</button>
+        </div>
+      `;
+      document.getElementById('quizBar').style.width = '100%';
+      return;
+    }
+
+    answered = false;
+    const q = quizData[qIdx];
+    document.getElementById('quizBar').style.width = ((qIdx / quizData.length) * 100) + '%';
+    document.getElementById('quizContent').innerHTML = `
+      <div class="quiz-q">${qIdx + 1}. ${q.q}</div>
+      <div class="quiz-opts">
+        ${q.opts.map((o, i) => `
+          <button class="quiz-opt" onclick="answerQuiz(${i})" id="qopt${i}">${o}</button>
+        `).join('')}
+      </div>
+      <div class="quiz-feedback" id="quizFeedback"></div>
+      <div class="quiz-nav">
+        <span class="quiz-progress-text">Pregunta ${qIdx + 1} de ${quizData.length}</span>
+        <button class="btn btn-primary" id="nextBtn" style="display:none" onclick="nextQuestion()">Siguiente →</button>
+      </div>
+    `;
+  }
+
+  function answerQuiz(i) {
+    if (answered) return;
+    answered = true;
+    const q = quizData[qIdx];
+    const fb = document.getElementById('quizFeedback');
+
+    document.querySelectorAll('.quiz-opt').forEach((btn, idx) => {
+      btn.style.pointerEvents = 'none';
+      if (idx === q.correct) btn.classList.add('correct');
+      if (idx === i && i !== q.correct) btn.classList.add('wrong');
+    });
+
+    if (i === q.correct) {
+      score++;
+      fb.className = 'quiz-feedback ok';
+      fb.textContent = q.feedback;
+    } else {
+      fb.className = 'quiz-feedback no';
+      fb.textContent = '❌ No es correcto. ' + q.feedback;
+    }
+
+    document.getElementById('nextBtn').style.display = 'inline-flex';
+  }
+
+  function nextQuestion() {
+    qIdx++;
+    renderQuiz();
+  }
+
+  function restartQuiz() {
+    qIdx = 0; score = 0; answered = false;
+    renderQuiz();
+  }
+
+  // Initialize quiz when page shown
+  document.querySelector('[data-page="quiz"]').addEventListener('click', () => {
+    setTimeout(() => { if (qIdx === 0 && !answered) renderQuiz(); }, 100);
+  });
+
+  // Also render if already on quiz page
+  if (document.getElementById('page-quiz').classList.contains('active')) renderQuiz();
+
+</script>
+</body>
+</html>
